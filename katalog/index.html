@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Той Чакыруу — онлайн-приглашения на той</title>
+<meta name="description" content="Онлайн той чакыруу: отсчёт, программа, карта, ответ гостей. Заказ через WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{
+  --pearl:#FAF7F2; --ivory:#FFFFFF; --sand:#F1EBE0; --ink:#2B2622; --muted:#6B635A;
+  --gold:#B8975A; --gold-d:#7E6128; --line:#E6DCC8; --wa:#1FA855;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--pearl);line-height:1.55;font-size:15px;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 18px}
+.price .sum,.step b{font-family:var(--sans)!important;font-weight:500!important}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;letter-spacing:.01em}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d);font-weight:500}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);margin:14px 0}
+.orn::before,.orn::after{content:"";height:1px;width:46px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{transform:scaleX(-1)}
+.orn i{width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(250,247,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-family:var(--serif);font-size:22px;font-weight:600;text-decoration:none;color:var(--ink);white-space:nowrap}
+.logo span{color:var(--gold)}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:var(--ivory)}
+.lang button{border:0;background:none;font:500 12px var(--sans);padding:7px 11px;color:var(--muted);cursor:pointer;letter-spacing:.06em}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.nav{display:none;gap:26px;font-size:13px}
+.nav a{text-decoration:none;color:var(--muted)}
+.nav a:hover{color:var(--gold-d)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 14px var(--sans);text-decoration:none;border-radius:99px;padding:13px 24px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;transition:.2s;text-align:center}
+.btn:hover{background:#000}
+.btn.gold{background:linear-gradient(135deg,#C9A96A,#A88445);border-color:#A88445;color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--gold)}
+.btn.ghost:hover{background:var(--sand)}
+.btn.sm{padding:10px 12px;font-size:13px;width:100%}
+
+/* hero */
+.hero{padding:34px 0 46px;text-align:center;background:radial-gradient(ellipse at 50% 0,#fff 0,var(--pearl) 70%)}
+.hero h1{font-size:40px;margin:12px 0 14px}
+.hero p.sub{color:var(--muted);max-width:480px;margin:0 auto 24px;font-size:16px}
+.promo{display:inline-block;margin-top:16px;font-size:13px;color:var(--gold-d);border:1px solid var(--line);background:var(--ivory);border-radius:99px;padding:7px 16px}
+.phones{position:relative;height:300px;margin:34px auto 0;max-width:340px}
+.phones img{position:absolute;width:132px;border-radius:18px;border:5px solid #fff;box-shadow:0 14px 34px rgba(80,60,20,.18)}
+.phones .p1{left:6%;top:30px;transform:rotate(-7deg)}
+.phones .p2{left:50%;margin-left:-66px;top:0;z-index:2}
+.phones .p3{right:6%;top:30px;transform:rotate(7deg)}
+
+section{padding:50px 0}
+.head{text-align:center;margin-bottom:28px}
+.head h2{font-size:32px;margin-top:8px}
+.head p{color:var(--muted);margin-top:8px;font-size:14px}
+
+/* catalog */
+.filters{display:flex;justify-content:center;gap:8px;margin-bottom:24px}
+.filters button{font:500 13px var(--sans);border:1px solid var(--line);background:var(--ivory);color:var(--muted);padding:8px 18px;border-radius:99px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--ivory);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card .pic{position:relative;aspect-ratio:9/15;overflow:hidden;background:var(--sand)}
+.card .pic img{width:100%;height:100%!important;object-fit:cover;object-position:top}
+.tag{position:absolute;top:8px;left:8px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.92);color:var(--gold-d);border-radius:99px;padding:3px 9px;font-weight:500}
+.card .body{padding:12px 12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:23px}
+.card p{font-size:12.5px;color:var(--muted);flex:1;line-height:1.45}
+.card .btns{display:grid;gap:7px;margin-top:8px}
+
+/* features */
+.feats{display:grid;grid-template-columns:1fr;gap:12px}
+.feat{background:var(--ivory);border:1px solid var(--line);border-radius:14px;padding:18px 18px 18px 20px;display:flex;gap:14px}
+.feat .ic{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold-d)}
+.feat svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{font-size:21px;margin-bottom:3px}
+.feat p{font-size:13.5px;color:var(--muted)}
+.feat em{font-style:normal;font-size:11px;color:var(--gold-d);letter-spacing:.04em}
+.alt{background:var(--sand)}
+
+/* steps */
+.steps{display:grid;gap:18px;counter-reset:s}
+.step{text-align:center;padding:6px 20px}
+.step b{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 10px;border-radius:50%;border:1px solid var(--gold);font-size:22px;color:var(--gold-d);background:var(--ivory)}
+.step h3{font-size:23px;margin-bottom:4px}
+.step p{color:var(--muted);font-size:14px}
+
+/* prices */
+.prices{display:grid;gap:14px}
+.price{background:var(--ivory);border:1px solid var(--line);border-radius:18px;padding:24px 22px;position:relative}
+.price.top{border-color:var(--gold);box-shadow:0 10px 30px rgba(140,105,40,.12)}
+.price .ribbon{position:absolute;top:-11px;left:22px;background:var(--gold-d);color:#fff;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:4px 12px;border-radius:99px}
+.price h3{font-size:28px}
+.price .sum{font-size:32px;margin:6px 0 2px}
+.price .sum small{font:400 14px var(--sans);color:var(--muted)}
+.price .old{font-size:13px;color:var(--muted);text-decoration:line-through;margin-left:8px;font-family:var(--sans);font-weight:400}
+.price ul{list-style:none;margin:14px 0 18px;display:grid;gap:7px;font-size:14px}
+.price li{padding-left:22px;position:relative;color:var(--ink)}
+.price li::before{content:"";position:absolute;left:3px;top:.55em;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.price .btn{width:100%}
+.promo-box{margin:22px auto 0;max-width:560px;text-align:center;background:var(--ivory);border:1px dashed var(--gold);border-radius:14px;padding:14px 18px;font-size:14px;color:var(--gold-d)}
+.promo-box b{font-weight:600}
+
+/* faq */
+.faq{max-width:760px;margin:0 auto;display:grid;gap:10px}
+details{background:var(--ivory);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+summary{list-style:none;cursor:pointer;padding:16px 26px 16px 0;font:600 20px var(--serif);position:relative;line-height:1.25}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font:400 22px var(--sans);color:var(--gold-d)}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 16px;color:var(--muted);font-size:14px}
+
+.cta{text-align:center;padding:54px 0 90px}
+.cta h2{font-size:32px;margin:8px 0 18px}
+footer{border-top:1px solid var(--line);padding:22px 0 90px;text-align:center;font-size:12px;color:var(--muted)}
+
+/* floating whatsapp */
+.fab{position:fixed;right:16px;bottom:16px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.25);transition:.2s}
+.fab:hover{transform:scale(1.06)}
+.fab svg{width:30px;height:30px;fill:#fff}
+
+@media(min-width:700px){
+  body{font-size:16px}
+  .nav{display:flex}
+  .hero{padding:64px 0 70px}
+  .hero h1{font-size:60px}
+  .phones{height:400px;max-width:520px}
+  .phones img{width:180px}
+  .phones .p2{margin-left:-90px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .feats{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .prices{grid-template-columns:repeat(2,1fr)}
+  .head h2,.cta h2{font-size:42px}
+}
+@media(min-width:1000px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .feats{grid-template-columns:repeat(3,1fr)}
+  .prices{grid-template-columns:repeat(4,1fr);gap:16px}
+  .price{padding:24px 18px}
+  .price .sum{font-size:30px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">Той <span>Чакыруу</span></a>
+    <nav class="nav">
+      <a href="#catalog" data-t="nav_catalog"></a>
+      <a href="#inside" data-t="nav_inside"></a>
+      <a href="#how" data-t="nav_how"></a>
+      <a href="#prices" data-t="nav_prices"></a>
+      <a href="#faq" data-t="nav_faq"></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="ky" aria-pressed="true">KY</button>
+      <button data-lang="ru" aria-pressed="false">RU</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 1. Первый экран -->
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow" data-t="hero_eyebrow"></div>
+    <h1 data-t="hero_h1"></h1>
+    <p class="sub" data-t="hero_sub"></p>
+    <a class="btn gold" href="#catalog" data-t="hero_btn"></a>
+    <div><span class="promo" data-t="hero_promo"></span></div>
+    <div class="phones" aria-hidden="true">
+      <img class="p1" src="images/bermet.jpg" alt="" width="780" height="1688">
+      <img class="p2" src="images/konvert.jpg" alt="" width="780" height="1688">
+      <img class="p3" src="images/boz-uy.jpg" alt="" width="780" height="1688">
+    </div>
+  </div>
+</div>
+
+<!-- 2. Каталог -->
+<section id="catalog">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow" data-t="cat_eyebrow"></div>
+      <h2 data-t="cat_h2"></h2>
+      <div class="orn"><i></i></div>
+      <p data-t="cat_sub"></p>
+    </div>
+    <div class="filters" role="group">
+      <button data-f="all" aria-pressed="true" data-t="f_all"></button>
+      <button data-f="premium" aria-pressed="false" data-t="f_premium"></button>
+      <button data-f="classic" aria-pressed="false" data-t="f_classic"></button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- 3. Что внутри -->
+<section id="inside" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow" data-t="in_eyebrow"></div>
+      <h2 data-t="in_h2"></h2>
+      <div class="orn"><i></i></div>
+    </div>
+    <div class="feats" id="feats"></div>
+  </div>
+</section>
+
+<!-- 4. Как это работает -->
+<section id="how">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow" data-t="how_eyebrow"></div>
+      <h2 data-t="how_h2"></h2>
+      <div class="orn"><i></i></div>
+    </div>
+    <div class="steps">
+      <div class="step"><b>1</b><h3 data-t="s1_h"></h3><p data-t="s1_p"></p></div>
+      <div class="step"><b>2</b><h3 data-t="s2_h"></h3><p data-t="s2_p"></p></div>
+      <div class="step"><b>3</b><h3 data-t="s3_h"></h3><p data-t="s3_p"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Цены -->
+<section id="prices" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow" data-t="pr_eyebrow"></div>
+      <h2 data-t="pr_h2"></h2>
+      <div class="orn"><i></i></div>
+    </div>
+    <div class="prices" id="prices-grid"></div>
+    <div class="promo-box" data-t-html="pr_promo"></div>
+  </div>
+</section>
+
+<!-- 6. FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow" data-t="faq_eyebrow"></div>
+      <h2 data-t="faq_h2"></h2>
+      <div class="orn"><i></i></div>
+    </div>
+    <div class="faq" id="faq-list"></div>
+  </div>
+</section>
+
+<div class="cta alt" style="background:var(--sand)">
+  <div class="wrap">
+    <div class="orn"><i></i></div>
+    <h2 data-t="cta_h2"></h2>
+    <a class="btn gold" id="cta-wa" href="#" target="_blank" rel="noopener" data-t="cta_btn"></a>
+  </div>
+</div>
+</main>
+
+<footer><div class="wrap"><span class="logo" style="font-size:18px">Той <span>Чакыруу</span></span><br><span data-t="foot"></span></div></footer>
+
+<!-- 7. Плавающая кнопка WhatsApp -->
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C9.4 3 4 8.38 4 15.01c0 2.12.55 4.19 1.6 6.01L4 29l8.17-1.57a12.03 12.03 0 0 0 3.87.63h.01C22.68 28.06 28 22.67 28 16.04 28 12.83 26.75 9.8 24.47 7.54A11.9 11.9 0 0 0 16.04 3Zm0 21.98h-.01a10 10 0 0 1-5.1-1.4l-.37-.22-3.78.73.77-3.7-.24-.38a9.93 9.93 0 0 1-1.53-5.3c0-5.5 4.5-9.97 10.03-9.97 2.68 0 5.19 1.04 7.08 2.93a9.9 9.9 0 0 1 2.93 7.05c0 5.5-4.5 9.99-9.78 10.26Zm5.5-7.47c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.18.2-.35.22-.65.08-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.68-2.08-.17-.3-.02-.46.13-.6.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.64-.93-2.25-.24-.58-.5-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.1 3.2 5.08 4.5.7.3 1.26.48 1.7.62.72.23 1.37.2 1.88.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.18-1.43-.08-.12-.28-.2-.58-.35Z"/></svg>
+</a>
+
+<script>
+// TODO: заменить на реальный номер WhatsApp (формат без + и пробелов, например 996XXXXXXXXX)
+const WA_NUMBER = '996000000000';
+
+const BASE = 'https://nkursanaliuulu-rgb.github.io/toi-chakyruu/';
+
+const T = {
+ky:{
+  nav_catalog:'Каталог', nav_inside:'Ичинде эмне бар', nav_how:'Кантип', nav_prices:'Баасы', nav_faq:'Суроолор',
+  hero_eyebrow:'Үйлөнүү тою үчүн онлайн чакыруу',
+  hero_h1:'Тойуңузга кооз чакыруу — бир шилтемеде',
+  hero_sub:'Санак, программа, карта жана коноктордун жообу. Телефондон ачылат, WhatsApp аркылуу жөнөтүлөт.',
+  hero_btn:'Чакыруу тандоо',
+  hero_promo:'Акция: алгачкы 10 буйрутмага 700 сом',
+  cat_eyebrow:'Каталог', cat_h2:'Чакыруу үлгүлөрү',
+  cat_sub:'«Көрүү» баскычы чыныгы үлгүнү ачат. Аты-жөнүңүз, датаңыз жана сүрөттөрүңүз менен алмаштырабыз.',
+  f_all:'Баары', f_premium:'Премиум', f_classic:'Классика',
+  tag_premium:'Премиум', tag_classic:'Классика',
+  view:'Көрүү', order:'Буйрутма',
+  in_eyebrow:'Мүмкүнчүлүктөр', in_h2:'Чакыруунун ичинде эмне бар',
+  how_eyebrow:'Үч кадам', how_h2:'Бул кантип иштейт',
+  s1_h:'Тандайсыз', s1_p:'Каталогдон өзүңүзгө жаккан чакыруу үлгүсүн тандаңыз.',
+  s2_h:'WhatsApp’ка жазасыз', s2_p:'Баскычты басасыз, биз менен жазышасыз: ысымдар, дата, жер, программа.',
+  s3_h:'Бир күндөн кийин даяр', s3_p:'Конокторго жиберүүгө даяр шилтемени аласыз.',
+  pr_eyebrow:'Баасы', pr_h2:'Тарифтер',
+  pr_promo:'<b>Акция:</b> алгачкы 10 буйрутмага — 700 сом.',
+  per:'сом', from:'баштап',
+  faq_eyebrow:'Суроолор', faq_h2:'Көп берилүүчү суроолор',
+  cta_h2:'Тойуңузду чакыруудан баштайлы', cta_btn:'WhatsApp’та жазуу',
+  foot:'Үйлөнүү тоюнун онлайн чакыруулары · Кыргызстан',
+  card:{
+    konvert:{n:'Конверт', d:'Бермет түстөгү конверт, мөөр. Ачылганда чакыруу көрүнөт.'},
+    bozuy:{n:'Боз үй', d:'Тоолордун аймагындагы боз үй. Кыргызча стиль.'},
+    bermet:{n:'Бермет', d:'Жеңил жана таза минимализм, алтын сызыктар.'},
+    akaltyn:{n:'Ак алтын', d:'Крем фон, алтын оюм-чийим жана кооз рамка.'},
+    bordo:{n:'Бордо', d:'Терең кызыл фон жана алтын оюм.'},
+    izumrud:{n:'Изумруд', d:'Жашыл фон жана алтын детальдар.'}
+  },
+  wa_order:n=>`Саламатсызбы! "${n}" чакыруусун каалайм.`,
+  wa_tariff:n=>`Саламатсызбы! "${n}" тарифи боюнча жазып жатам.`,
+  wa_general:'Саламатсызбы! Той чакыруусу боюнча суроом бар.',
+  feats:[
+    ['clock','Санак','Тойго чейин канча күн, саат калганы көрүнүп турат.'],
+    ['list','Программа','Той кандай өтөрү: убактысы жана ирети.'],
+    ['pin','Карта','Тойдун өтчү жери картада, маршрутту бир басуу менен ачса болот.'],
+    ['check','Коноктордун жообу','Коноктор келе тургандыгын чакыруудан эле билдирет.'],
+    ['users','Коноктордун тизмеси','Ким жооп бергенин бир жерден көрөсүз. Стандарт жана Премиум тарифтеринде.'],
+    ['music','Музыка','Чакыруу ачылганда ыңгайлуу музыка ойнотсо болот.']
+  ],
+  tariffs:[
+    {k:'base', n:'Базалык', s:'1 000', t:'', li:['Санак жана программа','Карта','Коноктордун жообу','Музыка']},
+    {k:'std', n:'Стандарт', s:'1 500', t:'', li:['Базалыктын баарысы','Коноктордун тизмеси']},
+    {k:'prem', n:'Премиум', s:'2 500', t:'Толук топтом', li:['Стандарттын баарысы','Жубайлардын сүрөтү','Чектөөсүз оңдоолор']},
+    {k:'own', n:'Жеке дизайн', s:'3 000', from:true, t:'', li:['Сиздин үлгүңүз боюнча','Бир эле чакыруу, сиз үчүн жасалат']}
+  ],
+  faq:[
+    ['Чакыруу канча убакытта даяр болот?','Адатта бир күндө: маалыматтар толук болсо, эртеси күнү шилтемени жөнөтөбүз. Жеке дизайн көбүрөөк убакыт алышы мүмкүн, WhatsApp’та так айтабыз.'],
+    ['Оңдоп-түзөтүүгө болобу?','Ооба. Премиум тарифинде оңдоолор чектелбейт. Башка тарифтер боюнча шарттарды WhatsApp’та түшүндүрөбүз.'],
+    ['Кантип төлөнөт?','MBank, Элсом же накталай акча менен.'],
+    ['Өзүмдүн дизайнымды жасаса болобу?','Ооба. «Жеке дизайн» тарифи: үлгүнү (сүрөт же шилтеме) WhatsApp’ка жөнөтөсүз, биз ошого окшоштуруп жасайбыз. Баасы 3 000 сомдон.'],
+    ['Коноктор кантип жооп берет?','Чакыруунун ичинде жооп берүү бөлүмү бар: конок келе тургандыгын өзү белгилейт. Жоопторду кантип алаарыңызды буйрутма учурунда макулдашабыз.'],
+    ['Чакыруу конокторго кантип жетет?','Сизге бир шилтеме беребиз. Аны WhatsApp, Telegram же башка мессенджер аркылуу жөнөтсө болот.']
+  ]
+},
+ru:{
+  nav_catalog:'Каталог', nav_inside:'Что внутри', nav_how:'Как это работает', nav_prices:'Цены', nav_faq:'Вопросы',
+  hero_eyebrow:'Онлайн-приглашения на той',
+  hero_h1:'Красивое приглашение на свадьбу — одной ссылкой',
+  hero_sub:'Отсчёт, программа, карта и ответ гостей. Открывается с телефона, отправляется в WhatsApp.',
+  hero_btn:'Выбрать приглашение',
+  hero_promo:'Акция: 700 сом для первых 10 заказов',
+  cat_eyebrow:'Каталог', cat_h2:'Образцы приглашений',
+  cat_sub:'Кнопка «Посмотреть» открывает настоящий образец. Заменим имена, дату и фото на ваши.',
+  f_all:'Все', f_premium:'Премиум', f_classic:'Классика',
+  tag_premium:'Премиум', tag_classic:'Классика',
+  view:'Посмотреть', order:'Заказать',
+  in_eyebrow:'Возможности', in_h2:'Что внутри приглашения',
+  how_eyebrow:'Три шага', how_h2:'Как это работает',
+  s1_h:'Выбираете', s1_p:'Выберите в каталоге образец, который вам нравится.',
+  s2_h:'Пишете нам в WhatsApp', s2_p:'Нажимаете кнопку и пишете: имена, дата, место, программа.',
+  s3_h:'Через день готовая ссылка', s3_p:'Получаете ссылку, которую можно сразу отправлять гостям.',
+  pr_eyebrow:'Стоимость', pr_h2:'Цены',
+  pr_promo:'<b>Акция:</b> 700 сом для первых 10 заказов.',
+  per:'сом', from:'от',
+  faq_eyebrow:'Вопросы', faq_h2:'Частые вопросы',
+  cta_h2:'Начнём с приглашения на ваш той', cta_btn:'Написать в WhatsApp',
+  foot:'Онлайн-приглашения на свадьбу · Кыргызстан',
+  card:{
+    konvert:{n:'Конверт', d:'Жемчужный конверт с печатью. Открываете, и появляется приглашение.'},
+    bozuy:{n:'Боз үй', d:'Юрта в горах. Кыргызский стиль.'},
+    bermet:{n:'Бермет', d:'Лёгкий жемчужный минимализм с золотыми линиями.'},
+    akaltyn:{n:'Ак алтын', d:'Кремовый фон, золотой орнамент и рамка.'},
+    bordo:{n:'Бордо', d:'Глубокий красный фон и золотой орнамент.'},
+    izumrud:{n:'Изумруд', d:'Зелёный фон и золотые детали.'}
+  },
+  wa_order:n=>`Здравствуйте! Хочу приглашение «${n}».`,
+  wa_tariff:n=>`Здравствуйте! Пишу по тарифу «${n}».`,
+  wa_general:'Здравствуйте! У меня вопрос по приглашению на той.',
+  feats:[
+    ['clock','Отсчёт','Видно, сколько дней и часов осталось до тоя.'],
+    ['list','Программа','Как пройдёт той: время и порядок.'],
+    ['pin','Карта','Место проведения на карте, маршрут открывается в одно касание.'],
+    ['check','Ответ гостей','Гости сообщают, придут ли, прямо из приглашения.'],
+    ['users','Список гостей','Видно в одном месте, кто ответил. В тарифах Стандарт и Премиум.'],
+    ['music','Музыка','При открытии приглашения может играть подходящая музыка.']
+  ],
+  tariffs:[
+    {k:'base', n:'Базалык', s:'1 000', t:'', li:['Отсчёт и программа','Карта','Ответ гостей','Музыка']},
+    {k:'std', n:'Стандарт', s:'1 500', t:'', li:['Всё из Базалык','Список гостей']},
+    {k:'prem', n:'Премиум', s:'2 500', t:'Полный набор', li:['Всё из Стандарта','Фото пары','Правки без ограничений']},
+    {k:'own', n:'Индивидуальный дизайн', s:'3 000', from:true, t:'', li:['По вашему примеру','Одно приглашение, сделанное под вас']}
+  ],
+  faq:[
+    ['Как быстро будет готово приглашение?','Обычно за день: если данные присланы полностью, на следующий день отправим ссылку. Индивидуальный дизайн может занять больше времени, назовём срок в WhatsApp.'],
+    ['Можно ли вносить правки?','Да. В тарифе Премиум правки без ограничений. Условия по другим тарифам уточним в WhatsApp.'],
+    ['Как оплатить?','Через MBank, Элсом или наличными.'],
+    ['Можно ли сделать свой дизайн?','Да. Тариф «Индивидуальный дизайн»: присылаете пример (картинку или ссылку) в WhatsApp, мы делаем по нему. Цена от 3 000 сом.'],
+    ['Как гости отвечают?','Внутри приглашения есть блок ответа: гость сам отмечает, придёт ли он. Как вы будете получать ответы, согласуем при заказе.'],
+    ['Как приглашение попадёт к гостям?','Вы получаете одну ссылку. Её можно отправить в WhatsApp, Telegram или любой другой мессенджер.']
+  ]
+},
+en:{
+  nav_catalog:'Catalog', nav_inside:'What’s inside', nav_how:'How it works', nav_prices:'Pricing', nav_faq:'FAQ',
+  hero_eyebrow:'Online wedding invitations (toi)',
+  hero_h1:'A beautiful wedding invitation in one link',
+  hero_sub:'Countdown, programme, map and guest replies. Opens on a phone, shared via WhatsApp.',
+  hero_btn:'Choose an invitation',
+  hero_promo:'Offer: 700 KGS for the first 10 orders',
+  cat_eyebrow:'Catalog', cat_h2:'Invitation designs',
+  cat_sub:'“View” opens a real sample. We swap in your names, date and photos.',
+  f_all:'All', f_premium:'Premium', f_classic:'Classic',
+  tag_premium:'Premium', tag_classic:'Classic',
+  view:'View', order:'Order',
+  in_eyebrow:'Features', in_h2:'What’s inside the invitation',
+  how_eyebrow:'Three steps', how_h2:'How it works',
+  s1_h:'You choose', s1_p:'Pick a design you like from the catalog.',
+  s2_h:'You message us on WhatsApp', s2_p:'Tap the button and send names, date, venue and programme.',
+  s3_h:'A ready link in a day', s3_p:'You get a link that is ready to send to your guests.',
+  pr_eyebrow:'Pricing', pr_h2:'Prices',
+  pr_promo:'<b>Offer:</b> 700 KGS for the first 10 orders.',
+  per:'KGS', from:'from',
+  faq_eyebrow:'FAQ', faq_h2:'Frequently asked questions',
+  cta_h2:'Let’s start with the invitation for your toi', cta_btn:'Message us on WhatsApp',
+  foot:'Online wedding invitations · Kyrgyzstan',
+  card:{
+    konvert:{n:'Envelope', d:'A pearl envelope with a wax seal. Open it to reveal the invitation.'},
+    bozuy:{n:'Boz üy', d:'A yurt in the mountains. Kyrgyz style.'},
+    bermet:{n:'Bermet', d:'Light pearl minimalism with fine gold lines.'},
+    akaltyn:{n:'Ak Altyn', d:'Cream background, gold ornament and a frame.'},
+    bordo:{n:'Bordeaux', d:'Deep red background with gold ornament.'},
+    izumrud:{n:'Emerald', d:'Green background with gold details.'}
+  },
+  wa_order:n=>`Hello! I would like the "${n}" invitation.`,
+  wa_tariff:n=>`Hello! I am writing about the "${n}" plan.`,
+  wa_general:'Hello! I have a question about a wedding invitation.',
+  feats:[
+    ['clock','Countdown','Shows how many days and hours are left until the toi.'],
+    ['list','Programme','How the day goes: times and order.'],
+    ['pin','Map','The venue on a map, directions in one tap.'],
+    ['check','Guest replies','Guests tell you whether they are coming, right from the invitation.'],
+    ['users','Guest list','See who has replied in one place. Included in Standard and Premium.'],
+    ['music','Music','Fitting music can play when the invitation opens.']
+  ],
+  tariffs:[
+    {k:'base', n:'Basic', s:'1,000', t:'', li:['Countdown and programme','Map','Guest replies','Music']},
+    {k:'std', n:'Standard', s:'1,500', t:'', li:['Everything in Basic','Guest list']},
+    {k:'prem', n:'Premium', s:'2,500', t:'Full set', li:['Everything in Standard','Photo of the couple','Unlimited edits']},
+    {k:'own', n:'Custom design', s:'3,000', from:true, t:'', li:['Based on your example','One invitation made for you']}
+  ],
+  faq:[
+    ['How fast will it be ready?','Usually within a day: once we have all the details, you get the link the next day. A custom design may take longer; we will name the time on WhatsApp.'],
+    ['Can I request changes?','Yes. Premium includes unlimited edits. We will explain the terms for other plans on WhatsApp.'],
+    ['How can I pay?','MBank, Elsom or cash.'],
+    ['Can you make my own design?','Yes. With the Custom design plan you send an example (an image or a link) on WhatsApp and we build it. From 3,000 KGS.'],
+    ['How do guests reply?','The invitation has a reply section where each guest marks whether they are coming. We agree on how you receive the replies when you order.'],
+    ['How does the invitation reach guests?','You get a single link that you can send via WhatsApp, Telegram or any messenger.']
+  ]
+}
+};
+
+/* порядок и привязка образцов */
+const ITEMS = [
+  {id:'konvert', key:'konvert', tier:'premium', url:'konvert/',            img:'images/konvert.jpg'},
+  {id:'bozuy',   key:'bozuy',   tier:'premium', url:'boz-uy/',             img:'images/boz-uy.jpg'},
+  {id:'bermet',  key:'bermet',  tier:'classic', url:'jemchug/',            img:'images/bermet.jpg'},
+  {id:'akaltyn', key:'akaltyn', tier:'classic', url:'obrazec/ak-altyn/',   img:'images/ak-altyn.jpg'},
+  {id:'bordo',   key:'bordo',   tier:'classic', url:'obrazec/bordo/',      img:'images/bordo.jpg'},
+  {id:'izumrud', key:'izumrud', tier:'classic', url:'obrazec/izumrud/',    img:'images/izumrud.jpg'}
+];
+
+const ICONS = {
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+  pin:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  check:'<path d="M4 12.5l5 5L20 6.5"/>',
+  users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5a3 3 0 0 1 0 6M18 14.5c1.8.8 3 2.6 3 5.5"/>',
+  music:'<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'
+};
+
+let lang = 'ky';
+let filter = 'all';
+const $ = (s,r=document)=>r.querySelector(s);
+const waLink = text => 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function renderCards(){
+  const t = T[lang];
+  $('#grid').innerHTML = ITEMS.filter(i=>filter==='all'||i.tier===filter).map(i=>{
+    const c = t.card[i.key];
+    return `<article class="card">
+      <div class="pic"><img src="${i.img}" alt="${esc(c.n)}" loading="lazy" width="780" height="1688"><span class="tag">${t['tag_'+i.tier]}</span></div>
+      <div class="body">
+        <h3>${esc(c.n)}</h3><p>${esc(c.d)}</p>
+        <div class="btns">
+          <a class="btn ghost sm" href="${BASE+i.url}" target="_blank" rel="noopener">${t.view}</a>
+          <a class="btn gold sm" href="${waLink(t.wa_order(c.n))}" target="_blank" rel="noopener">${t.order}</a>
+        </div>
+      </div></article>`;
+  }).join('');
+}
+
+function renderRest(){
+  const t = T[lang];
+  $('#feats').innerHTML = t.feats.map(f=>`<div class="feat"><div class="ic"><svg viewBox="0 0 24 24">${ICONS[f[0]]}</svg></div><div><h3>${esc(f[1])}</h3><p>${esc(f[2])}</p></div></div>`).join('');
+  $('#prices-grid').innerHTML = t.tariffs.map(p=>{
+    return `<div class="price${p.k==='prem'?' top':''}">
+      ${p.t?`<span class="ribbon">${esc(p.t)}</span>`:''}
+      <h3>${esc(p.n)}</h3>
+      <div class="sum">${p.from?`<small>${t.from} </small>`:''}${p.s} <small>${t.per}</small></div>
+      <ul>${p.li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+      <a class="btn ${p.k==='prem'?'gold':'ghost'}" href="${waLink(t.wa_tariff(p.n))}" target="_blank" rel="noopener">${t.order}</a>
+    </div>`;
+  }).join('');
+  $('#faq-list').innerHTML = t.faq.map((q,i)=>`<details${i===0?' open':''}><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join('');
+  const g = waLink(t.wa_general);
+  $('#fab').href = g; $('#cta-wa').href = g;
+}
+
+function applyLang(l){
+  lang = l;
+  const t = T[l];
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-t]').forEach(e=>{ if(t[e.dataset.t]!=null) e.textContent = t[e.dataset.t]; });
+  document.querySelectorAll('[data-t-html]').forEach(e=>{ e.innerHTML = t[e.dataset.tHtml]; });
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===l));
+  document.title = {ky:'Той Чакыруу — үйлөнүү тою үчүн онлайн чакыруу', ru:'Той Чакыруу — онлайн-приглашения на свадьбу', en:'Toi Chakyruu — online wedding invitations'}[l];
+  renderCards(); renderRest();
+  try{ localStorage.setItem('tc_lang', l); }catch(e){}
+}
+
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{
+  filter = b.dataset.f;
+  document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed', x===b));
+  renderCards();
+}));
+
+let start = 'ky';
+try{ const s = localStorage.getItem('tc_lang'); if(T[s]) start = s; }catch(e){}
+applyLang(start);
+</script>
+</body>
+</html>
