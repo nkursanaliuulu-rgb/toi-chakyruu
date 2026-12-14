@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="utf-8">
+<title>Той Чакыруу — как это работает</title>
+<meta name="claude:search" content="Визуальная концепция сервиса «Той Чакыруу»: онлайн-приглашения на кыргызский той. Пять экранов-макетов: Instagram сервиса, витрина с шаблонами и тарифами, переписка клиента с Telegram-ботом, заказ у владельца и схема из 6 шагов с перечнем того, что нужно для старта. Все имена и номера вымышленные.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#042a21">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif:wght@400;500&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --em-900:#042a21;--em-800:#06352a;--em-700:#0b4a3a;--em-600:#10604a;
+  --gold:#e0be72;--gold-d:#9a762a;--cream:#f7f0e1;--cream-2:#efe5cf;--ink:#10281f;
+  --bord:#5b1423;
+  --serif-d:"Cormorant Garamond","Noto Serif",Georgia,serif;
+  --serif-b:"Noto Serif",Georgia,serif;
+  --ui:"Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--serif-b);color:var(--cream);background:var(--em-900);overflow-x:hidden;max-width:100vw;line-height:1.5;font-size:15px}
+svg{display:block}
+.wrap{max-width:430px;margin:0 auto;padding:0 20px}
+
+/* hero */
+.hero{position:relative;text-align:center;padding:48px 20px 40px;background:
+  radial-gradient(ellipse 90% 60% at 50% 30%,rgba(224,190,114,.2),transparent 65%),linear-gradient(180deg,var(--em-700),var(--em-800) 60%,var(--em-900));overflow:hidden}
+.hero .bg{position:absolute;inset:0;opacity:.07}
+.hero .tk{width:84px;height:84px;margin:0 auto 12px;color:var(--gold);position:relative}
+.kicker{font-family:var(--serif-d);font-weight:600;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);position:relative}
+.hero h1{font-family:var(--serif-d);font-style:italic;font-weight:600;font-size:54px;line-height:1;margin:8px 0 10px;position:relative}
+.hero .sub{font-size:15px;color:rgba(247,240,225,.85);position:relative;max-width:300px;margin:0 auto}
+.alt{position:relative;margin:18px auto 0;max-width:360px;font-size:11px;line-height:1.5;color:rgba(247,240,225,.75);border-top:1px solid rgba(224,190,114,.35);padding-top:12px}
+.alt b{color:var(--gold);font-weight:500}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);margin:16px 0 0;position:relative}
+.orn i{height:1px;width:56px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn i:last-child{transform:scaleX(-1)}
+.orn svg{width:18px;height:18px}
+
+/* blocks */
+.block{padding:44px 0 40px;border-top:1px solid rgba(224,190,114,.25)}
+.block:nth-of-type(odd){background:var(--em-800)}
+.bh{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.num{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);font-family:var(--serif-d);font-size:24px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.bh h2{font-family:var(--serif-d);font-weight:700;font-size:25px;line-height:1.1;color:var(--cream)}
+.bh h2 small{display:block;font-family:var(--serif-b);font-size:12px;font-weight:400;color:var(--gold);letter-spacing:.04em;margin-top:3px}
+.cap{margin-top:20px;text-align:center;font-size:14px;line-height:1.55;color:rgba(247,240,225,.88);padding:0 6px}
+.cap b{color:var(--gold);font-weight:500}
+.ideas{margin-top:16px;list-style:none;display:grid;gap:8px}
+.ideas li{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;background:rgba(0,0,0,.22);border:1px solid rgba(224,190,114,.3);border-radius:10px;padding:10px 12px}
+.ideas li span{flex:none;font-family:var(--serif-d);font-weight:700;font-size:20px;line-height:1;color:var(--gold)}
+.ideas h3{font-family:var(--serif-d);font-size:15px;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px;grid-column:1}
+
+/* phone */
+.phone{width:324px;max-width:100%;margin:0 auto;background:#0a0f0d;border-radius:42px;padding:9px;box-shadow:0 0 0 1.5px #3a4a43,0 0 0 3px #101614,0 22px 50px rgba(0,0,0,.55);position:relative}
+.phone .scr{border-radius:34px;overflow:hidden;position:relative;font-family:var(--ui);min-height:560px}
+.phone .notch{position:absolute;left:50%;top:7px;transform:translateX(-50%);width:84px;height:22px;border-radius:12px;background:#0a0f0d;z-index:5}
+.sb{height:36px;padding:9px 22px 0;display:flex;justify-content:space-between;font-size:12px;font-weight:600;position:relative;z-index:4}
+.sb svg{width:44px;height:12px}
+
+/* instagram */
+.ig{background:#0c1512;color:#f3f1ea;font-size:12.5px;line-height:1.35}
+.ig .top{display:flex;align-items:center;justify-content:space-between;padding:6px 14px 8px;font-weight:700;font-size:15px}
+.ig .top svg{width:18px;height:18px}
+.ig .pr{display:flex;align-items:center;gap:16px;padding:6px 14px}
+.avatar{flex:none;width:84px;height:84px;border-radius:50%;padding:3px;background:linear-gradient(135deg,var(--gold),#9a762a 50%,var(--gold))}
+.avatar>div{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,var(--em-600),var(--em-900));border:3px solid #0c1512;display:flex;align-items:center;justify-content:center;color:var(--gold)}
+.avatar svg{width:50px;height:50px}
+.stats{flex:1;display:flex;justify-content:space-around;text-align:center}
+.stats b{display:block;font-size:15px}
+.stats span{font-size:11px;color:#b9c4be}
+.ig .bio{padding:8px 14px 0}
+.ig .bio b{font-size:13px}
+.ig .bio p{font-size:12.5px;color:#e6eae7}
+.ig .bio a{color:#7fb8ff;font-weight:600;text-decoration:none;display:block;margin-top:2px;word-break:break-all}
+.cat{color:#9fb0a8;font-size:11.5px}
+.btns{display:flex;gap:6px;padding:10px 14px}
+.btns div{flex:1;text-align:center;padding:7px 0;border-radius:8px;font-weight:600;font-size:12.5px;background:#25332d}
+.btns .gold{background:var(--gold);color:#2a1f05}
+.btns .sq{flex:none;width:34px}
+.hl{display:flex;gap:14px;padding:4px 14px 10px}
+.hl div{text-align:center;font-size:10.5px;width:58px}
+.hl i{display:flex;width:58px;height:58px;border-radius:50%;border:1.5px solid var(--gold);padding:3px;margin-bottom:4px}
+.hl i span{flex:1;border-radius:50%;background:var(--em-700);display:flex;align-items:center;justify-content:center;color:var(--gold)}
+.hl svg{width:24px;height:24px}
+.tabs{display:flex;border-top:1px solid #25332d;border-bottom:1px solid #25332d}
+.tabs div{flex:1;display:flex;justify-content:center;padding:7px 0}
+.tabs svg{width:20px;height:20px}
+.tabs .on{border-bottom:2px solid #f3f1ea}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.grid svg{width:100%;height:auto;aspect-ratio:4/5}
+.bnav{display:flex;justify-content:space-around;padding:9px 0 12px;border-top:1px solid #25332d;background:#0c1512}
+.bnav svg{width:20px;height:20px}
+
+/* landing */
+.ld{background:var(--cream);color:var(--ink);font-family:var(--serif-b)}
+.ld .bar{background:var(--em-900);color:rgba(247,240,225,.7);font-family:var(--ui);font-size:11px;padding:0 14px 8px;display:flex;align-items:center;gap:6px}
+.ld .bar .url{flex:1;background:rgba(255,255,255,.1);border-radius:9px;padding:4px 10px;text-align:center;font-size:11px}
+.ld .sb{background:var(--em-900);color:var(--cream)}
+.lh{position:relative;text-align:center;color:var(--cream);padding:26px 18px 30px;background:radial-gradient(ellipse 90% 60% at 50% 30%,rgba(224,190,114,.22),transparent 65%),linear-gradient(180deg,var(--em-700),var(--em-900));overflow:hidden}
+.lh .tk{width:54px;height:54px;color:var(--gold);margin:0 auto 8px}
+.lh .k{font-family:var(--serif-d);font-weight:600;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.lh h3{font-family:var(--serif-d);font-weight:600;font-style:italic;font-size:30px;line-height:1.05;margin:6px 0 8px}
+.lh p{font-size:12px;color:rgba(247,240,225,.85);line-height:1.5}
+.lh .mini{display:inline-block;margin-top:12px;padding:8px 18px;border-radius:999px;background:var(--gold);color:#2a1f05;font-family:var(--ui);font-weight:700;font-size:12px}
+.ls{padding:20px 16px 4px}
+.ls h4{font-family:var(--serif-d);font-weight:700;font-size:22px;text-align:center;color:var(--em-800);line-height:1.1}
+.ls h4 small{display:block;font-family:var(--serif-b);font-weight:400;font-size:11px;color:var(--gold-d);margin-top:2px}
+.tpl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.tpl .c{background:#fff;border-radius:10px;padding:5px 5px 8px;text-align:center;box-shadow:0 2px 8px rgba(16,40,31,.14);border:1px solid #e3d6b4}
+.tpl svg{width:100%;height:auto;aspect-ratio:3/4;border-radius:6px}
+.tpl b{display:block;font-family:var(--serif-d);font-size:15px;color:var(--em-800);margin-top:5px;line-height:1}
+.tpl span{font-family:var(--ui);font-size:9.5px;color:#6a6a5a}
+.tar{margin-top:12px;display:grid;gap:8px}
+.t{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid #e3d6b4;border-radius:12px;padding:10px 12px}
+.t.pop{background:var(--em-800);color:var(--cream);border-color:var(--gold);box-shadow:0 4px 14px rgba(6,53,42,.35)}
+.t div{font-family:var(--ui);font-size:11.5px;line-height:1.35}
+.t strong{display:block;font-family:var(--serif-d);font-size:19px;line-height:1.05}
+.t.pop strong{color:var(--gold)}
+.t .pr{font-family:var(--serif-d);font-weight:700;font-size:20px;white-space:nowrap}
+.t .pr small{font-family:var(--ui);font-size:10px;font-weight:400}
+.t em{font-style:normal;font-size:9px;background:var(--gold);color:#2a1f05;border-radius:6px;padding:1px 6px;font-weight:700;margin-left:4px;vertical-align:2px}
+.note{font-family:var(--ui);font-size:10px;color:#6a6a5a;text-align:center;margin-top:8px}
+.tg{margin:14px 16px 8px;display:flex;align-items:center;justify-content:center;gap:10px;padding:15px 12px;border-radius:14px;background:linear-gradient(180deg,#2aa6e4,#1b86c4);color:#fff;font-family:var(--ui);font-weight:700;font-size:16px;box-shadow:0 6px 16px rgba(27,134,196,.4)}
+.tg svg{width:24px;height:24px}
+.lf{text-align:center;font-family:var(--ui);font-size:10px;color:#6a6a5a;padding:4px 0 16px}
+
+/* telegram chat */
+.tgc{background:#0e1a16;color:#eef3f0;font-size:13px;line-height:1.38}
+.tgc .hd{display:flex;align-items:center;gap:9px;padding:6px 12px 9px;background:#14241e;border-bottom:1px solid #0a120f}
+.tgc .hd .av{flex:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,var(--em-600),var(--em-900));border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold)}
+.tgc .hd .av svg{width:22px;height:22px}
+.tgc .hd b{display:block;font-size:14px;line-height:1.1}
+.tgc .hd span{font-size:11px;color:#7fb8a4}
+.tgc .hd .bk{color:#6ab3f3;font-size:20px;line-height:1}
+.chat{padding:10px 9px 14px;display:flex;flex-direction:column;gap:6px;background:#0e1a16 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 8l5 5-5 5-5-5z' fill='none' stroke='%23e0be72' stroke-opacity='.07'/%3E%3C/svg%3E")}
+.m{max-width:84%;padding:7px 10px 6px;border-radius:14px;position:relative;word-wrap:break-word}
+.m small{display:block;text-align:right;font-size:9.5px;opacity:.55;margin-top:1px}
+.bot{align-self:flex-start;background:#1c2e27;border-bottom-left-radius:4px}
+.me{align-self:flex-end;background:#1f6b4d;border-bottom-right-radius:4px}
+.sys{align-self:center;font-size:10.5px;color:#a9c4b8;background:rgba(0,0,0,.3);border-radius:999px;padding:2px 12px;margin:2px 0}
+.kb{align-self:flex-start;width:84%;display:grid;gap:4px;margin-top:-2px}
+.kb.r3{grid-template-columns:repeat(3,1fr)}
+.kb.r2{grid-template-columns:repeat(2,1fr)}
+.kb div{background:rgba(224,190,114,.16);border:1px solid rgba(224,190,114,.35);color:var(--gold);text-align:center;border-radius:9px;padding:6px 2px;font-size:11.5px;font-weight:600;line-height:1.2}
+.kb div.sel{background:var(--gold);color:#2a1f05}
+.kb div.wide{grid-column:1/-1}
+.step{color:var(--gold);font-weight:700;font-size:11px;letter-spacing:.06em}
+.lnk{color:#7cc4ff;text-decoration:underline;word-break:break-all}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;background:rgba(0,0,0,.28);border-radius:5px;padding:0 4px;font-size:12px}
+.pic svg{width:150px;height:auto;border-radius:9px;display:block;margin-bottom:3px}
+.inp{display:flex;align-items:center;gap:8px;padding:8px 10px 12px;background:#14241e}
+.inp div{flex:1;background:#0e1a16;border-radius:16px;padding:6px 12px;color:#6c867b;font-size:12.5px}
+.inp svg{width:20px;height:20px;color:#6ab3f3}
+.own .chat{background-color:#101b21}
+.own .bot{background:#1d2c35}
+.own .hd{background:#16242c}
+.own .kb div{background:rgba(106,179,243,.14);border-color:rgba(106,179,243,.4);color:#8cc8ff}
+.own .kb div.sel{background:#2f8fd8;color:#fff;border-color:#2f8fd8}
+
+/* flow */
+.flow{position:relative;display:grid;gap:0;margin:0 auto;max-width:340px}
+.fs{display:flex;gap:14px;position:relative;padding-bottom:18px}
+.fs:last-child{padding-bottom:0}
+.fs::before{content:"";position:absolute;left:25px;top:52px;bottom:-2px;width:2px;background:repeating-linear-gradient(180deg,var(--gold) 0 5px,transparent 5px 9px);opacity:.7}
+.fs:last-child::before{display:none}
+.fi{flex:none;width:52px;height:52px;border-radius:50%;background:var(--em-900);border:1.5px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.fi svg{width:26px;height:26px}
+.fi b{position:absolute;right:-4px;top:-4px;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#2a1f05;font-family:var(--ui);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ft{padding-top:2px}
+.ft h3{font-family:var(--serif-d);font-weight:700;font-size:21px;line-height:1.1;color:var(--cream)}
+.ft p{font-size:13px;color:rgba(247,240,225,.8);line-height:1.4;margin-top:2px}
+.fs.you .fi{background:var(--gold);color:var(--em-900);box-shadow:0 0 0 5px rgba(224,190,114,.22)}
+.fs.you .fi b{background:var(--cream)}
+.tag{display:inline-block;font-family:var(--ui);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#2a1f05;background:var(--gold);border-radius:6px;padding:1px 7px;margin-top:4px}
+.need{margin-top:34px;background:var(--cream);color:var(--ink);border-radius:18px;padding:22px 18px 20px;position:relative;border:1px solid var(--gold);box-shadow:inset 0 0 0 4px var(--cream),inset 0 0 0 5px rgba(154,118,42,.5)}
+.need h3{font-family:var(--serif-d);font-weight:700;font-size:25px;text-align:center;color:var(--em-800);line-height:1.1}
+.need h3 small{display:block;font-family:var(--serif-b);font-weight:400;font-size:12px;color:var(--gold-d);margin-top:3px}
+.need ul{list-style:none;margin-top:14px;display:grid;gap:9px}
+.need li{display:flex;gap:11px;align-items:flex-start;font-size:14px;line-height:1.4}
+.need li i{flex:none;width:22px;height:22px;border-radius:6px;border:1.5px solid var(--gold-d);display:flex;align-items:center;justify-content:center;color:var(--em-700);margin-top:1px}
+.need li i svg{width:14px;height:14px}
+.need li span{display:block;font-size:12px;color:#5b5a4a}
+.warn{margin-top:14px;font-size:12.5px;line-height:1.45;background:var(--em-800);color:var(--cream);border-radius:10px;padding:10px 12px}
+.warn b{color:var(--gold);font-weight:500}
+.foot{text-align:center;padding:26px 20px 34px;font-size:11px;color:rgba(247,240,225,.6);border-top:1px solid rgba(224,190,114,.25)}
+.foot b{display:inline-block;margin-bottom:4px;border:1px solid rgba(224,190,114,.5);border-radius:999px;padding:1px 12px;color:var(--gold);font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:10px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="horn" viewBox="0 0 40 40">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path id="hl" d="M20 33 C20 22 17 12 10 12 C4 12 2.5 19.5 8 20.5 C12 21 13 16.5 10 16"/>
+        <use href="#hl" transform="translate(40 0) scale(-1 1)"/>
+      </g>
+      <path d="M20 28 l2.6 3 -2.6 3 -2.6 -3z" fill="currentColor"/>
+      <circle cx="20" cy="6" r="1.5" fill="currentColor"/>
+    </symbol>
+    <pattern id="p-horn-bg" width="64" height="64" patternUnits="userSpaceOnUse">
+      <use href="#horn" width="64" height="64" style="color:#e0be72"/>
+    </pattern>
+    <symbol id="diamond" viewBox="0 0 24 24">
+      <path d="M12 1 L23 12 L12 23 L1 12 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M12 6 L18 12 L12 18 L6 12 Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="tunduk" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <circle cx="60" cy="60" r="57" stroke-width="2.4"/>
+        <circle cx="60" cy="60" r="52.5" stroke-width="1" stroke-dasharray="1.5 3.5"/>
+        <g stroke-width="2.2">
+          <path id="tk" d="M60 38 Q74 20 64 3.5"/>
+          <path id="tk2" d="M60 38 Q46 20 56 3.5"/>
+          <use href="#tk" transform="rotate(60 60 60)"/><use href="#tk" transform="rotate(120 60 60)"/>
+          <use href="#tk" transform="rotate(180 60 60)"/><use href="#tk" transform="rotate(240 60 60)"/>
+          <use href="#tk" transform="rotate(300 60 60)"/>
+          <use href="#tk2" transform="rotate(60 60 60)"/><use href="#tk2" transform="rotate(120 60 60)"/>
+          <use href="#tk2" transform="rotate(180 60 60)"/><use href="#tk2" transform="rotate(240 60 60)"/>
+          <use href="#tk2" transform="rotate(300 60 60)"/>
+          <circle cx="60" cy="60" r="22" stroke-width="1.8"/>
+          <circle cx="60" cy="60" r="8" fill="currentColor" stroke="none"/>
+        </g>
+      </g>
+    </symbol>
+    <symbol id="corner" viewBox="0 0 46 46">
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M4 42 V10 C4 6.5 6.5 4 10 4 H42"/>
+        <path d="M11 42 V17 C11 13.5 13.5 11 17 11 H42" opacity=".5"/>
+        <path d="M16 16 c4 0 6 2.5 5 5 s-4 2-4 0"/>
+      </g>
+      <circle cx="4" cy="42" r="2" fill="currentColor"/><circle cx="42" cy="4" r="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="plane" viewBox="0 0 24 24"><path d="M21.5 3 2.8 10.4c-.9.4-.9 1.1-.2 1.3l4.8 1.5 1.8 5.6c.2.6.4.8.8.8s.6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8L22.9 4.3c.3-1.2-.4-1.7-1.4-1.3zM8.6 12.9l9.6-6c.5-.3.9-.1.5.2l-8 7.2-.3 3.5z" fill="currentColor"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C4 15 2 11 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 7-10 13z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="currentColor"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- HERO -->
+<header class="hero">
+  <svg class="bg" width="100%" height="100%" aria-hidden="true"><rect width="100%" height="100%" fill="url(#p-horn-bg)"/></svg>
+  <svg class="tk" aria-hidden="true"><use href="#tunduk" width="84" height="84"/></svg>
+  <p class="kicker">Концепция сервиса</p>
+  <h1>Той Чакыруу</h1>
+  <p class="sub">Онлайн-приглашения на кыргызский той. Пять экранов: как клиент придёт, закажет и заплатит.</p>
+  <p class="alt"><b>Другие названия:</b> Чакыруу.kg · Алтын Чакыруу · Той&nbsp;Карта</p>
+  <div class="orn" aria-hidden="true"><i></i><svg><use href="#diamond"/></svg><i></i></div>
+</header>
+
+<!-- 1. INSTAGRAM -->
+<section class="block" id="b1"><div class="wrap">
+  <div class="bh"><div class="num">1</div><h2>Instagram сервиса<small>отсюда приходят клиенты</small></h2></div>
+
+  <div class="phone"><div class="notch"></div><div class="scr ig">
+    <div class="sb"><span>9:41</span><svg viewBox="0 0 44 12"><rect x="0" y="6" width="3" height="5" rx="1" fill="#f3f1ea"/><rect x="5" y="4" width="3" height="7" rx="1" fill="#f3f1ea"/><rect x="10" y="2" width="3" height="9" rx="1" fill="#f3f1ea"/><rect x="26" y="1" width="16" height="10" rx="3" fill="none" stroke="#f3f1ea"/><rect x="28" y="3" width="10" height="6" rx="1.5" fill="#f3f1ea"/></svg></div>
+    <div class="top"><span>toi.chakyruu</span><svg viewBox="0 0 24 24" fill="none" stroke="#f3f1ea" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></div>
+    <div class="pr">
+      <div class="avatar"><div><svg><use href="#tunduk" width="50" height="50"/></svg></div></div>
+      <div class="stats"><div><b>9</b><span>постов</span></div><div><b>1 284</b><span>подписчиков</span></div><div><b>12</b><span>подписок</span></div></div>
+    </div>
+    <div class="bio">
+      <b>Той Чакыруу · Онлайн чакыруу</b>
+      <p class="cat">Цифровой сервис</p>
+      <p>Той үчүн онлайн чакыруу 💌</p>
+      <p>Приглашение на той за 15 минут</p>
+      <p>Үлгү тандаңыз · Выберите шаблон ↓</p>
+      <a>toichakyruu.kg/zakaz</a>
+    </div>
+    <div class="btns"><div class="gold">Подписаться</div><div>Написать</div><div class="sq">⌄</div></div>
+    <div class="hl">
+      <div><i><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg></span></i>Үлгүлөр</div>
+      <div><i><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.2 1.3-2 3-2s3 .8 3 2-1.3 1.8-3 2.4-3 1.2-3 2.4 1.3 2 3 2 3-.8 3-2" stroke-linecap="round"/></svg></span></i>Баалар</div>
+      <div><i><span><svg><use href="#star" width="24" height="24"/></svg></span></i>Пикирлер</div>
+      <div><i><span><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></i>Кантип</div>
+    </div>
+    <div class="tabs">
+      <div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="#f3f1ea" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#8a9a92" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9v6l5-3z" fill="#8a9a92"/></svg></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#8a9a92" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="12" cy="11" r="3"/></svg></div>
+    </div>
+
+    <div class="grid">
+      <!-- 1 Изумруд -->
+      <svg viewBox="0 0 100 125"><rect width="100" height="125" fill="#06352a"/><rect x="5" y="5" width="90" height="115" fill="none" stroke="#e0be72" stroke-width=".7"/><rect x="8" y="8" width="84" height="109" fill="none" stroke="#e0be72" stroke-opacity=".35" stroke-width=".5"/><use href="#tunduk" x="28" y="22" width="44" height="44" style="color:#e0be72"/><text x="50" y="86" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600" font-size="19" fill="#f7f0e1">Изумруд</text><text x="50" y="99" text-anchor="middle" font-family="Noto Sans,sans-serif" font-size="6" letter-spacing="1.6" fill="#e0be72">ШАБЛОН</text><use href="#diamond" x="46" y="106" width="8" height="8" style="color:#e0be72"/></svg>
+      <!-- 2 Бордо -->
+      <svg viewBox="0 0 100 125"><rect width="100" height="125" fill="#5b1423"/><rect x="5" y="5" width="90" height="115" fill="none" stroke="#e0be72" stroke-width=".7"/><use href="#horn" x="30" y="20" width="40" height="40" style="color:#e0be72"/><use href="#diamond" x="42" y="62" width="16" height="16" style="color:#e0be72"/><text x="50" y="94" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600" font-size="22" fill="#f7f0e1">Бордо</text><text x="50" y="106" text-anchor="middle" font-family="Noto Sans,sans-serif" font-size="6" letter-spacing="1.6" fill="#e0be72">ШАБЛОН</text></svg>
+      <!-- 3 Ак-Алтын -->
+      <svg viewBox="0 0 100 125"><rect width="100" height="125" fill="#f7f0e1"/><rect x="5" y="5" width="90" height="115" fill="none" stroke="#9a762a" stroke-width=".8"/><rect x="8" y="8" width="84" height="109" fill="none" stroke="#9a762a" stroke-opacity=".4" stroke-width=".5"/><use href="#tunduk" x="28" y="22" width="44" height="44" style="color:#9a762a"/><text x="50" y="86" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="700" font-size="19" fill="#10281f">Ак-Алтын</text><text x="50" y="99" text-anchor="middle" font-family="Noto Sans,sans-serif" font-size="6" letter-spacing="1.6" fill="#7a5a16">ШАБЛОН</text><use href="#diamond" x="46" y="106" width="8" height="8" style="color:#9a762a"/></svg>
+      <!-- 4 до/после -->
+      <svg viewBox="0 0 100 125"><rect width="100" height="125" fill="#0b4a3a"/><rect x="0" y="0" width="50" height="125" fill="#2b2f2d"/>
+        <rect x="6" y="30" width="38" height="58" fill="#e9e9e4"/><text x="25" y="43" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="6" fill="#222">ЧАКЫРУУ!!!</text><g stroke="#888" stroke-width="1.4"><path d="M10 50h30M10 55h26M10 60h30M10 65h22M10 70h28M10 75h20"/></g>
+        <text x="25" y="16" text-anchor="middle" font-family="Noto Sans,sans-serif" font-weight="700" font-size="8" fill="#bbb" letter-spacing="1">БЫЛО</text>
+        <rect x="56" y="30" width="38" height="58" rx="4" fill="#06352a" stroke="#e0be72" stroke-width=".8"/><use href="#tunduk" x="65" y="36" width="20" height="20" style="color:#e0be72"/><text x="75" y="67" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600" font-size="8.5" fill="#f7f0e1">Айбек</text><text x="75" y="76" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600" font-size="8.5" fill="#f7f0e1">&amp; Айпери</text><rect x="62" y="80" width="26" height="4" rx="2" fill="#e0be72"/>
+        <text x="75" y="16" text-anchor="middle" font-family="Noto Sans,sans-serif" font-weight="700" font-size="8" fill="#e0be72" letter-spacing="1">СТАЛО</text>
+        <rect x="49.4" y="0" width="1.2" height="125" fill="#e0be72"/>
+        </svg>
+      <!-- 5 отсчёт -->
+      <svg viewBox="0 0 100 125"><rect width="100" height="125" fill="#042a21"/><text x="50" y="26" text-anchor="middle" font-family="Noto Sans,sans-serif" font-size="7" letter-spacing="2" fill="#e0be72">ТОЙГО КАЛДЫ</text><text x="50" y="82" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="700" font-size="58" fill="#f7f0e1">17</text><text x="50" y="97" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="14" fill="#e0be72">күн</text><use href="#diamond" x="45" y="105" width="10" height="10" style="color:#e0be72"/><text x="50" y="45" text-anchor="middle" font-family="Noto Sans,sans-serif" font-size="6" fill="#a9c4b8">отсчёт в приглашении</text></svg>
+      <!-- 6 рилс -->
+      <svg viewBox="0 0 100 125"><defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10604a"/><stop offset="1" stop-color="#042a21"/></linearGradient></defs><rect width="100" height="125" fill="url(#g6)"/>
+        <rect x="27" y="14" width="46" height="88" rx="7" fill="#0a0f0d" stroke="#e0be72" stroke-width="1"/><rect x="30" y="20" width="40" height="76" rx="3" fill="#06352a"/><use href="#tunduk" x="40" y="26" width="20" height="20" style="color:#e0be72"/><text x="50" y="58" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600" font-size="9" fill="#f7f0e1">Айбек</text><text x="50" y="67" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600" font-size="9" fill="#f7f0e1">&amp; Айпери</text><rect x="38" y="74" width="24" height="5" rx="2.5" fill="#e0be72"/><rect x="38" y="83" width="24" height="3" rx="1.5" fill="#e0be72" opacity=".4"/>
+        <circle cx="50" cy="58" r="0"/><g transform="translate(86 10)"><rect x="-8" y="0" width="14" height="14" rx="3.5" fill="none" stroke="#f7f0e1" stroke-width="1.2"/><path d="M-3 4v6l5-3z" fill="#f7f0e1"/></g>
+        <text x="50" y="116" text-anchor="middle" font-family="Noto Sans,sans-serif" font-weight="700" font-size="7.5" fill="#f7f0e1">за 15 минут</text></svg>
+      <!-- 7 цены -->
+      <svg viewBox="0 0 100 125"><rect width="100" height="125" fill="#f7f0e1"/><rect x="5" y="5" width="90" height="115" fill="none" stroke="#9a762a" stroke-width=".7"/><text x="50" y="24" text-anchor="middle" font-family="Noto Sans,sans-serif" font-size="6.5" letter-spacing="1.6" fill="#7a5a16">БААСЫ</text><text x="50" y="30" text-anchor="middle" font-size="0"></text><text x="50" y="58" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="700" font-size="14" fill="#7a5a16">от</text><text x="50" y="82" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="700" font-size="25" fill="#06352a">1 000</text><text x="50" y="94" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="13" fill="#06352a">сом</text><g font-family="Noto Sans,sans-serif" font-size="4.6" font-weight="600"><rect x="9" y="102" width="26" height="9" rx="4.5" fill="#06352a"/><text x="22" y="108" text-anchor="middle" fill="#f7f0e1">Базовый</text><rect x="37" y="102" width="27" height="9" rx="4.5" fill="#06352a"/><text x="50.5" y="108" text-anchor="middle" fill="#f7f0e1">Стандарт</text><rect x="66" y="102" width="25" height="9" rx="4.5" fill="#06352a"/><text x="78.5" y="108" text-anchor="middle" fill="#f7f0e1">Премиум</text></g></svg>
+      <!-- 8 отзыв -->
+      <svg viewBox="0 0 100 125"><rect width="100" height="125" fill="#0b4a3a"/><rect x="5" y="5" width="90" height="115" fill="none" stroke="#e0be72" stroke-opacity=".6" stroke-width=".6"/><g style="color:#e0be72"><use href="#star" x="17" y="18" width="12" height="12"/><use href="#star" x="30" y="18" width="12" height="12"/><use href="#star" x="43" y="18" width="12" height="12"/><use href="#star" x="56" y="18" width="12" height="12"/><use href="#star" x="69" y="18" width="12" height="12"/></g><text x="50" y="56" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600" font-size="15" fill="#f7f0e1">«Рахмат!</text><text x="50" y="72" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600" font-size="15" fill="#f7f0e1">Конокторго</text><text x="50" y="88" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600" font-size="15" fill="#f7f0e1">абдан жакты»</text><text x="50" y="106" text-anchor="middle" font-family="Noto Sans,sans-serif" font-size="6" fill="#e0be72">Айдана, Бишкек</text></svg>
+      <!-- 9 кантип -->
+      <svg viewBox="0 0 100 125"><rect width="100" height="125" fill="#06352a"/><text x="50" y="22" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="700" font-size="17" fill="#f7f0e1">Кантип?</text><g font-family="Noto Sans,sans-serif" font-size="6.5" fill="#f7f0e1" text-anchor="middle"><circle cx="22" cy="55" r="11" fill="none" stroke="#e0be72" stroke-width="1"/><text x="22" y="59" font-family="Cormorant Garamond,serif" font-weight="700" font-size="14" fill="#e0be72">1</text><text x="22" y="78">Үлгү</text><circle cx="50" cy="55" r="11" fill="none" stroke="#e0be72" stroke-width="1"/><text x="50" y="59" font-family="Cormorant Garamond,serif" font-weight="700" font-size="14" fill="#e0be72">2</text><text x="50" y="78">Анкета</text><circle cx="78" cy="55" r="11" fill="none" stroke="#e0be72" stroke-width="1"/><text x="78" y="59" font-family="Cormorant Garamond,serif" font-weight="700" font-size="14" fill="#e0be72">3</text><text x="78" y="78">Ссылка</text></g><g stroke="#e0be72" stroke-width=".8" stroke-dasharray="2 2"><path d="M34 55h4M62 55h4"/></g><rect x="22" y="94" width="56" height="12" rx="6" fill="#e0be72"/><text x="50" y="102.2" text-anchor="middle" font-family="Noto Sans,sans-serif" font-weight="700" font-size="6.5" fill="#2a1f05">15 минут</text></svg>
+    </div>
+    <div class="bnav"><svg viewBox="0 0 24 24" fill="#f3f1ea"><path d="M12 3l9 8h-3v9h-12v-9h-3z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#f3f1ea" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#f3f1ea" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#f3f1ea" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9v6l5-3z" fill="#f3f1ea"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#e0be72"/></svg></div>
+  </div></div>
+  <p class="cap">Профиль в стиле изумруда и золота. Одна ссылка в шапке ведёт на <b>витрину</b>.</p>
+  <ul class="ideas">
+    <li><span>1</span>«Приглашение за 15 минут»: на экране телефона из анкеты на глазах собирается приглашение.</li>
+    <li><span>2</span>«Было и стало»: тот же текст из Word и красивое приглашение с орнаментом.</li>
+    <li><span>3</span>«Гость открывает ссылку»: отсчёт до тоя, комуз играет, кнопка «Приду».</li>
+  </ul>
+</div></section>
+
+<!-- 2. ВИТРИНА -->
+<section class="block" id="b2"><div class="wrap">
+  <div class="bh"><div class="num">2</div><h2>Ссылка в профиле: витрина<small>одна страница, где всё понятно</small></h2></div>
+
+  <div class="phone"><div class="notch"></div><div class="scr ld">
+    <div class="sb" style="background:#042a21;color:#f7f0e1"><span>9:41</span><svg viewBox="0 0 44 12"><rect x="0" y="6" width="3" height="5" rx="1" fill="#f7f0e1"/><rect x="5" y="4" width="3" height="7" rx="1" fill="#f7f0e1"/><rect x="10" y="2" width="3" height="9" rx="1" fill="#f7f0e1"/><rect x="26" y="1" width="16" height="10" rx="3" fill="none" stroke="#f7f0e1"/><rect x="28" y="3" width="10" height="6" rx="1.5" fill="#f7f0e1"/></svg></div>
+    <div class="bar"><span class="url">toichakyruu.kg</span></div>
+    <div class="lh">
+      <svg width="100%" height="100%" style="position:absolute;inset:0;opacity:.07" aria-hidden="true"><rect width="100%" height="100%" fill="url(#p-horn-bg)"/></svg>
+      <svg class="tk" style="position:relative"><use href="#tunduk" width="54" height="54"/></svg>
+      <div class="k" style="position:relative">Той Чакыруу</div>
+      <h3 style="position:relative">Приглашение на той за 15 минут</h3>
+      <p style="position:relative">Той үчүн онлайн чакыруу. Выберите шаблон, ответьте на вопросы в Telegram, отправьте гостям ссылку.</p>
+      <span class="mini" style="position:relative">Үлгүлөрдү көрүү ↓</span>
+    </div>
+    <div class="ls">
+      <h4>Үлгүлөр<small>Три шаблона на выбор</small></h4>
+      <div class="tpl">
+        <div class="c"><svg viewBox="0 0 90 120"><rect width="90" height="120" fill="#06352a"/><rect x="4" y="4" width="82" height="112" fill="none" stroke="#e0be72" stroke-width=".7"/><use href="#tunduk" x="28" y="14" width="34" height="34" style="color:#e0be72"/><text x="45" y="66" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600" font-size="13" fill="#f7f0e1">Айбек</text><text x="45" y="79" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600" font-size="13" fill="#f7f0e1">&amp; Айпери</text><rect x="25" y="92" width="40" height="7" rx="3.5" fill="#e0be72"/></svg><b>Изумруд</b><span>классика</span></div>
+        <div class="c"><svg viewBox="0 0 90 120"><rect width="90" height="120" fill="#5b1423"/><rect x="4" y="4" width="82" height="112" fill="none" stroke="#e0be72" stroke-width=".7"/><use href="#horn" x="25" y="12" width="40" height="40" style="color:#e0be72"/><text x="45" y="66" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600" font-size="13" fill="#f7f0e1">Айбек</text><text x="45" y="79" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="600" font-size="13" fill="#f7f0e1">&amp; Айпери</text><rect x="25" y="92" width="40" height="7" rx="3.5" fill="#e0be72"/></svg><b>Бордо</b><span>насыщенный</span></div>
+        <div class="c"><svg viewBox="0 0 90 120"><rect width="90" height="120" fill="#f7f0e1" stroke="#e3d6b4"/><rect x="4" y="4" width="82" height="112" fill="none" stroke="#9a762a" stroke-width=".8"/><use href="#tunduk" x="28" y="14" width="34" height="34" style="color:#9a762a"/><text x="45" y="66" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="700" font-size="13" fill="#10281f">Айбек</text><text x="45" y="79" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-weight="700" font-size="13" fill="#10281f">&amp; Айпери</text><rect x="25" y="92" width="40" height="7" rx="3.5" fill="#9a762a"/></svg><b>Ак-Алтын</b><span>светлый</span></div>
+      </div>
+    </div>
+    <div class="ls">
+      <h4>Баалар<small>Тарифтер</small></h4>
+      <div class="tar">
+        <div class="t"><div><strong>Базовый</strong>Приглашение, отсчёт, карта, музыка</div><span class="pr">1 000<small> сом</small></span></div>
+        <div class="t pop"><div><strong>Стандарт<em>хит</em></strong>+ ответы гостей собираем в таблицу</div><span class="pr">1 500<small> сом</small></span></div>
+        <div class="t"><div><strong>Премиум</strong>+ фото-галерея, видео, правки без лимита</div><span class="pr">2 500<small> сом</small></span></div>
+      </div>
+      <p class="note">Цены примерные, итог зависит от заказа</p>
+    </div>
+    <div class="tg"><svg><use href="#plane" width="24" height="24"/></svg>Заказать в Telegram</div>
+    <p class="lf">Ответ за пару минут · «Той Чакыруу» · макет</p>
+  </div></div>
+  <p class="cap">Три шаблона, три цены и одна большая кнопка. Тап уводит <b>прямо в бота</b>.</p>
+</div></section>
+
+<!-- 3. ЧАТ КЛИЕНТА -->
+<section class="block" id="b3"><div class="wrap">
+  <div class="bh"><div class="num">3</div><h2>Клиент в Telegram-боте<small>анкета по одному вопросу</small></h2></div>
+
+  <div class="phone"><div class="notch"></div><div class="scr tgc">
+    <div class="sb" style="background:#14241e;color:#eef3f0"><span>9:41</span><svg viewBox="0 0 44 12"><rect x="0" y="6" width="3" height="5" rx="1" fill="#eef3f0"/><rect x="5" y="4" width="3" height="7" rx="1" fill="#eef3f0"/><rect x="10" y="2" width="3" height="9" rx="1" fill="#eef3f0"/><rect x="26" y="1" width="16" height="10" rx="3" fill="none" stroke="#eef3f0"/><rect x="28" y="3" width="10" height="6" rx="1.5" fill="#eef3f0"/></svg></div>
+    <div class="hd"><span class="bk">‹</span><div class="av"><svg><use href="#tunduk" width="22" height="22"/></svg></div><div><b>Той Чакыруу</b><span>бот</span></div></div>
+    <div class="chat">
+      <div class="m me">Салам, приглашение на той керек<small>10:38</small></div>
+      <div class="m bot">Саламатсызбы! 🌿 Мен «Той Чакыруу» ботумун. Кайсы үлгү жагат?<small>10:38</small></div>
+      <div class="kb r3"><div>Изумруд</div><div>Бордо</div><div>Ак-Алтын</div></div>
+      <div class="m me">Изумруд<small>10:38</small></div>
+      <div class="m bot">Сонун тандоо! Азыр 6 кыска суроо берем 🙏<br><span class="step">1/6</span> Жубайлардын аты-жөнү?<small>10:39</small></div>
+      <div class="m me">Айбек жана Айпери<small>10:39</small></div>
+      <div class="m bot"><span class="step">2/6</span> Тойдун күнү жана убактысы?<small>10:39</small></div>
+      <div class="kb r2"><div>20.06.2027</div><div>Башка күн</div></div>
+      <div class="m me">20.06.2027, саат 18:00<small>10:40</small></div>
+      <div class="m bot"><span class="step">3/6</span> Ресторан же той залы кайсы?<small>10:40</small></div>
+      <div class="m me">«Алтын Жайлоо», Бишкек<small>10:40</small></div>
+      <div class="m bot"><span class="step">4/6</span> Чакыруу кимдин атынан?<small>10:41</small></div>
+      <div class="kb r2"><div class="sel">Ата-энелер</div><div>Жубайлар өзү</div></div>
+      <div class="m bot"><span class="step">5/6</span> Жубайлардын сүрөтү барбы? Милдеттүү эмес.<small>10:41</small></div>
+      <div class="kb r2"><div>📷 Сүрөт</div><div class="sel">Өткөрүп жиберүү</div></div>
+      <div class="m bot"><span class="step">6/6</span> Тарифти тандаңыз:<small>10:41</small></div>
+      <div class="kb"><div>Базалык · 1 000 сом</div><div class="sel">Стандарт · 1 500 сом</div><div>Премиум · 2 500 сом</div></div>
+      <div class="m bot">Рахмат! ✅ Заказ кабыл алынды. Чакыруу 15 мүнөттөн кийин даяр болот.<small>10:42</small></div>
+      <div class="sys">через 15 минут</div>
+      <div class="m bot">Даяр! 🎉 Сиздин чакыруу:<br><span class="lnk">toichakyruu.kg/aibek-aipery</span><br><br>Төлөм: которуңуз <b>1 500 сом</b> MBank:<br><span class="mono">+996 7•• ••• •••</span><small>10:57</small></div>
+      <div class="m me pic"><svg viewBox="0 0 150 100"><rect width="150" height="100" fill="#f4f6f5"/><rect width="150" height="22" fill="#1d6b3c"/><text x="10" y="15" font-family="Noto Sans,sans-serif" font-size="10" font-weight="700" fill="#fff">MBank</text><g style="color:#1d6b3c"><circle cx="75" cy="44" r="11" fill="#1d6b3c"/><use href="#check" x="67" y="36" width="16" height="16" style="color:#fff"/></g><text x="75" y="70" text-anchor="middle" font-family="Noto Sans,sans-serif" font-size="12" font-weight="700" fill="#222">1 500 сом</text><text x="75" y="84" text-anchor="middle" font-family="Noto Sans,sans-serif" font-size="8" fill="#666">Перевод выполнен</text></svg>Төлөдүм ✅<small>11:00</small></div>
+      <div class="m bot">Рахмат! Текшерип, ырастайм 🙏<small>11:00</small></div>
+    </div>
+    <div class="inp"><div>Билдирүү</div><svg><use href="#plane" width="20" height="20"/></svg></div>
+  </div></div>
+  <p class="cap">Один вопрос на сообщение, кнопки где можно. Клиенту <b>не нужно ничего печатать</b>, кроме имён и ресторана.</p>
+</div></section>
+
+<!-- 4. ВЛАДЕЛЕЦ -->
+<section class="block" id="b4"><div class="wrap">
+  <div class="bh"><div class="num">4</div><h2>Что приходит вам<small>два нажатия на заказ</small></h2></div>
+
+  <div class="phone"><div class="notch"></div><div class="scr tgc own">
+    <div class="sb" style="background:#16242c;color:#eef3f0"><span>9:41</span><svg viewBox="0 0 44 12"><rect x="0" y="6" width="3" height="5" rx="1" fill="#eef3f0"/><rect x="5" y="4" width="3" height="7" rx="1" fill="#eef3f0"/><rect x="10" y="2" width="3" height="9" rx="1" fill="#eef3f0"/><rect x="26" y="1" width="16" height="10" rx="3" fill="none" stroke="#eef3f0"/><rect x="28" y="3" width="10" height="6" rx="1.5" fill="#eef3f0"/></svg></div>
+    <div class="hd"><span class="bk">‹</span><div class="av"><svg><use href="#tunduk" width="22" height="22"/></svg></div><div><b>Той Чакыруу · заказы</b><span>только для вас</span></div></div>
+    <div class="chat" style="min-height:500px">
+      <div class="m bot">🆕 Новый заказ: Айбек &amp; Айпери, 20.06.2027, шаблон Изумруд, Стандарт 1 500 сом<small>10:42</small></div>
+      <div class="kb r2"><div class="sel">✅ Делаем</div><div>❌ Нет</div></div>
+      <div class="sys">Вы нажали «✅ Делаем»</div>
+      <div class="m bot">Принято. Клиенту ушло: «Приглашение будет готово через 15 минут» ✅<small>10:42</small></div>
+      <div class="sys">через 18 минут</div>
+      <div class="m bot pic"><svg viewBox="0 0 150 100"><rect width="150" height="100" fill="#f4f6f5"/><rect width="150" height="22" fill="#1d6b3c"/><text x="10" y="15" font-family="Noto Sans,sans-serif" font-size="10" font-weight="700" fill="#fff">MBank</text><circle cx="75" cy="44" r="11" fill="#1d6b3c"/><use href="#check" x="67" y="36" width="16" height="16" style="color:#fff"/><text x="75" y="70" text-anchor="middle" font-family="Noto Sans,sans-serif" font-size="12" font-weight="700" fill="#222">1 500 сом</text><text x="75" y="84" text-anchor="middle" font-family="Noto Sans,sans-serif" font-size="8" fill="#666">Перевод выполнен</text></svg>💰 Клиент пишет, что оплатил. Подтвердить?<small>11:00</small></div>
+      <div class="kb r2"><div class="sel">Оплачено</div><div>Ещё нет</div></div>
+      <div class="sys">Вы нажали «Оплачено»</div>
+      <div class="m bot">Готово. Заказ закрыт: 1 500 сом. Клиенту ушло «Рахмат!» 🙏<small>11:01</small></div>
+    </div>
+    <div class="inp"><div>Сообщение</div><svg><use href="#plane" width="20" height="20"/></svg></div>
+  </div></div>
+  <p class="cap">Вам не нужно ничего писать. Только <b>«Делаем»</b>, потом <b>«Оплачено»</b>, пока вы заняты на сцене.</p>
+</div></section>
+
+<!-- 5. СХЕМА -->
+<section class="block" id="b5"><div class="wrap">
+  <div class="bh"><div class="num">5</div><h2>Весь путь на одной полосе<small>от рилса до оплаты</small></h2></div>
+
+  <div class="flow">
+    <div class="fs"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg><b>1</b></div><div class="ft"><h3>Instagram</h3><p>Видят рилс, заходят в профиль</p></div></div>
+    <div class="fs"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><b>2</b></div><div class="ft"><h3>Витрина</h3><p>Смотрят шаблоны и цены</p></div></div>
+    <div class="fs"><div class="fi"><svg><use href="#plane" width="26" height="26"/></svg><b>3</b></div><div class="ft"><h3>Telegram-бот</h3><p>Выбирают шаблон, отвечают на вопросы</p></div></div>
+    <div class="fs you"><div class="fi"><svg viewBox="0 0 24 24"><use href="#check" width="24" height="24"/></svg><b>4</b></div><div class="ft"><h3>«Да» владельца</h3><p>Вам приходит заказ, вы нажимаете ✅</p><span class="tag">единственный ваш шаг</span></div></div>
+    <div class="fs"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8l9 6 9-6M3 8l9-5 9 5v11H3z" stroke-linejoin="round"/></svg><b>5</b></div><div class="ft"><h3>Приглашение готово</h3><p>Ссылка уходит клиенту через 15 минут</p></div></div>
+    <div class="fs"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M7 15h4" stroke-linecap="round"/></svg><b>6</b></div><div class="ft"><h3>Оплата</h3><p>Перевод на MBank, вы жмёте «Оплачено»</p></div></div>
+  </div>
+
+  <div class="need">
+    <h3>Что нужно для старта<small>честно и по пунктам</small></h3>
+    <ul>
+      <li><i><svg><use href="#check" width="14" height="14"/></svg></i><div>Отдельный Instagram-аккаунт<span>не личный, только для сервиса</span></div></li>
+      <li><i><svg><use href="#check" width="14" height="14"/></svg></i><div>Telegram-бот<span>создаётся бесплатно</span></div></li>
+      <li><i><svg><use href="#check" width="14" height="14"/></svg></i><div>Номер MBank для оплат<span>лучше отдельный от личных переводов</span></div></li>
+      <li><i><svg><use href="#check" width="14" height="14"/></svg></i><div>3 шаблона<span>Изумруд уже есть, нужны Бордо и Ак-Алтын</span></div></li>
+      <li><i><svg><use href="#check" width="14" height="14"/></svg></i><div>5-10 первых заказов по скидке<span>ради отзывов и первых примеров</span></div></li>
+    </ul>
+    <p class="warn"><b>Важно:</b> это пока концепция. Бота и автосборку приглашений ещё нужно сделать, на первых заказах приглашения можно собирать вручную.</p>
+  </div>
+</div></section>
+
+<footer class="foot"><b>макет</b><br>Все люди, имена, ссылки и номера на этой странице вымышленные. Цены примерные.</footer>
+
+</body>
+</html>
